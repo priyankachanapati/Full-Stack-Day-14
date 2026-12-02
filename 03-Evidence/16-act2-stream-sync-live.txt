@@ -1,0 +1,28 @@
+Synchronous streaming, model openai/gpt-oss-20b
+
+When a user reports a suspected phishing email, the help desk should follow a clear, rapid protocol to protect the organization.
+
+1. **Do not open the email.**  
+   - Instruct the user to keep the message intact, including all headers, and to avoid clicking any links, downloading attachments, or replying.
+
+2. **Create a ticket and tag it “Phishing.”**  
+   - Record sender details, subject line, timestamp, and any relevant context.  
+
+3. **Isolate the user’s mailbox (if possible).**  
+   - Temporarily block further outgoing mail to prevent accidental spread.
+
+4. **Analyze the message.**  
+   - Run the raw email through the company’s anti‑phishing tools and examine headers for spoofing, malicious URLs, or suspicious domains.
+
+5. **Notify stakeholders.**  
+   - If the email is verified as malicious, alert the security team and, if needed, the incident response group.
+
+6. **Educate the user.**  
+   - Provide a brief reminder of phishing signs, safe‑mail practices, and how to report future threats.
+
+7. **Follow‑up.**  
+   - Close the ticket once the user’s mailbox is secured, and log the outcome for future trend analysis.
+[stream] {"pieces": 257, "time_to_first_token_ms": 603, "total_ms": 824, "prompt_tokens": 103, "completion_tokens": 273, "finish_reason": "stop"}
+[timeline] 257 pieces, first at 603 ms, last at 822 ms, largest gap 35 ms; first ten at [603, 603, 603, 604, 604, 604, 604, 604, 605, 605] ms
+Saved the arrival time of every piece to output/stream-sync-20261202T084453Z.json
+[exit 0]

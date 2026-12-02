@@ -14,6 +14,7 @@ import time
 
 import groq
 
+from activities.a2_stream_sync import save_timeline, timeline_text
 from activities.common import DEFAULT_TIMEOUT, MODEL, api_key, print_usage
 
 QUESTIONS = {
@@ -25,11 +26,13 @@ QUESTIONS = {
 async def stream_one(client: groq.AsyncGroq, label: str, question: str, out=sys.stdout) -> dict:
     started = time.perf_counter()
     first, pieces, usage = None, 0, None
+    arrivals: list[int] = []
     response = await client.chat.completions.create(
         model=MODEL,
         messages=[{"role": "user", "content": question}],
         stream=True,
-        max_completion_tokens=300,
+        reasoning_effort="low",
+        max_completion_tokens=800,
     )
     try:
         async for chunk in response:
@@ -37,6 +40,7 @@ async def stream_one(client: groq.AsyncGroq, label: str, question: str, out=sys.
             if text:
                 first = first or time.perf_counter()
                 pieces += 1
+                arrivals.append(round((time.perf_counter() - started) * 1000))
                 print(f"[{label}]{text}", end="", flush=True, file=out)
             if chunk.x_groq and chunk.x_groq.usage:
                 usage = chunk.x_groq.usage
@@ -48,6 +52,7 @@ async def stream_one(client: groq.AsyncGroq, label: str, question: str, out=sys.
         "time_to_first_token_ms": round((first - started) * 1000) if first else None,
         "total_ms": round((time.perf_counter() - started) * 1000),
         "completion_tokens": usage.completion_tokens if usage else None,
+        "arrivals_ms": arrivals,
     }
 
 
@@ -86,8 +91,13 @@ def main() -> None:
         sys.exit(f"\nProvider error: {type(exc).__name__}")
     print()
     for stats in results:
+        arrivals = stats.pop("arrivals_ms")
         print_usage("stream", **stats)
+        print(f"[timeline {stats['stream']}] {timeline_text(arrivals)}")
+        stats["arrivals_ms"] = arrivals
     print_usage("event loop", heartbeat_ticks=ticks, wall_ms=round(wall * 1000))
+    saved = save_timeline({"streams": results, "heartbeat_ticks": ticks}, "stream-async")
+    print(f"Saved the arrival time of every piece to {saved.name}")
 
 
 if __name__ == "__main__":

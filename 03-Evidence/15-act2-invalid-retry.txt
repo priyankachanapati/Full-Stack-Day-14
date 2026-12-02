@@ -1,0 +1,22 @@
+Groq structured outputs, model openai/gpt-oss-20b, schema:
+{"name": "email_extraction", "strict": true, "schema": {"additionalProperties": false, "properties": {"name": {"title": "Name", "type": "string"}, "company": {"title": "Company", "type": "string"}, "intent": {"enum": ["purchase_inquiry", "support_request", "partnership_proposal", "job_application", "meeting_request"], "title": "Intent", "type": "string"}}, "required": ["name", "company", "intent"], "title": "EmailExtraction", "type": "object"}}
+
+E1 attempt 1: valid
+E1 -> {'name': 'Nora Vance', 'company': 'Brightwell Logistics', 'intent': 'purchase_inquiry'}  tokens=299+139 859 ms
+
+E2 attempt 1: INVALID (json: Invalid JSON: EOF while parsing an object at line 1 column 75)  [SIMULATED invalid output replaced the model's first answer]
+E2 attempt 2: valid
+E2 -> {'name': 'Daniel Okafor', 'company': 'Okafor & Reid', 'intent': 'support_request'}  tokens=664+265 1341 ms
+
+E3 attempt 1: valid
+E3 -> {'name': 'Mei Tanaka', 'company': 'Kumo Analytics', 'intent': 'partnership_proposal'}  tokens=297+177 353 ms
+
+E4 attempt 1: valid
+E4 -> {'name': 'Jonas Berg', 'company': 'Nordhavn Retail', 'intent': 'job_application'}  tokens=289+141 636 ms
+
+E5 attempt 1: valid
+E5 -> {'name': 'Ana Costa', 'company': 'Lumen Health Clinics', 'intent': 'meeting_request'}  tokens=290+148 621 ms
+
+Validated extractions: 5/5
+Saved inputs and outputs to output/structured-20261202T084343Z.json
+[exit 0]

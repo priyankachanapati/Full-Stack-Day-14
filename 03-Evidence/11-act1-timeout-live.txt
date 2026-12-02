@@ -1,0 +1,6 @@
+Provider: Groq  SDK: groq 1.7.0  model: openai/gpt-oss-20b  timeout: 0.05 s
+System: You are a concise assistant for an internal IT help desk. Answer in at most three sentences and do not use lists.
+User:   Why should every support ticket have a priority, and who should decide it?
+
+The request timed out after 0.05 s. Nothing was printed.
+[exit 3]

@@ -1,0 +1,10 @@
+API: OpenAI Responses (openai 3.62.2) served by Groq at https://api.groq.com/openai/v1
+model: openai/gpt-oss-20b  timeout: 20 s
+instructions: You are a concise assistant for an internal IT help desk. Answer in at most three sentences and do not use lists.
+input:        Why should every support ticket have a priority, and who should decide it?
+
+Answer: Assigning a priority to every ticket keeps the team focused, ensures urgent issues are handled first, and helps the organization meet its service‑level agreements by tracking response and resolution times. It also provides managers with a clear view of workload and bottlenecks, enabling better resource allocation. Usually the first‑line support agent assigns the priority based on the impact and urgency criteria, with higher‑level teams or managers stepping in if the situation changes.
+
+[usage] {"input_tokens": 113, "output_tokens": 161, "total_tokens": 274, "latency_ms": 852}
+status=completed output item types=['reasoning', 'message'] model=openai/gpt-oss-20b
+[exit 0]

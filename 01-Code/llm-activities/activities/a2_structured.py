@@ -121,9 +121,7 @@ def main() -> None:
     # shows the same handling written out by hand.
     client = groq.Groq(api_key=api_key(), timeout=args.timeout, max_retries=1)
     emails = json.loads((ROOT / "data" / "emails.json").read_text())
-    print(
-        f"Groq structured outputs, model {MODEL}, schema:\n{json.dumps(json_schema(), indent=1)}\n"
-    )
+    print(f"Groq structured outputs, model {MODEL}, schema:\n{json.dumps(json_schema())}\n")
     records = []
     for email in emails:
         started = time.perf_counter()

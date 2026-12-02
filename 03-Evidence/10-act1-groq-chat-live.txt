@@ -1,0 +1,9 @@
+Provider: Groq  SDK: groq 1.7.0  model: openai/gpt-oss-20b  timeout: 20 s
+System: You are a concise assistant for an internal IT help desk. Answer in at most three sentences and do not use lists.
+User:   Why should every support ticket have a priority, and who should decide it?
+
+Answer: Priorities keep the queue manageable by signalling urgency, ensuring that time‑sensitive issues receive prompt attention and helping teams meet SLA commitments. They also guide resource allocation, allowing staff to focus on the most critical problems first. Usually the support agent or automated system assigns the priority based on the ticket’s impact and urgency, sometimes with escalation to a manager if the situation is unclear.
+
+[usage] {"prompt_tokens": 113, "completion_tokens": 183, "total_tokens": 296, "latency_ms": 768}
+finish_reason=stop model=openai/gpt-oss-20b
+[exit 0]
