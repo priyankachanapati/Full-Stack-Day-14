@@ -18,6 +18,8 @@ export function TicketDetail({ ticket }: TicketDetailProps) {
         <dd><StatusBadge status={ticket.status} /></dd>
         <dt>Priority</dt>
         <dd><PriorityBadge priority={ticket.priority} /></dd>
+        <dt>Category</dt>
+        <dd>{ticket.category}</dd>
         <dt>SLA</dt>
         <dd><SlaInfo dueAt={ticket.due_at} isOverdue={ticket.is_overdue} /></dd>
         <dt>Requester</dt>

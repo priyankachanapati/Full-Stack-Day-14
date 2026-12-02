@@ -47,3 +47,17 @@ dt { font-weight: 600; } dd { margin: 0; }
 .cards li { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .5rem .75rem; display: flex; flex-direction: column; }
 .cards .count { font-size: 1.6rem; font-weight: 700; }
 .dashboard { margin-bottom: 1.5rem; }
+.site-nav { display: flex; gap: 1.25rem; }
+.triage-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 .75rem; }
+.suggestion { border: 2px dashed var(--accent); border-radius: 8px; padding: .75rem 1rem; margin: 0 0 1rem; background: #f3f8fd; }
+.suggestion h3 { margin-bottom: .5rem; }
+.suggestion dl { margin-bottom: .5rem; }
+.state--warning { border-color: #7a4100; background: #fff6e5; }
+.state--warning p { margin: 0 0 .35rem; }
+.chat-log { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .75rem; }
+.chat-log li { border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; background: #fff; white-space: pre-wrap; }
+.chat-log .from-user { background: #eef4fb; margin-left: 15%; }
+.chat-log .from-assistant { margin-right: 15%; }
+.chat-log .who { display: block; font-weight: 700; font-size: .85rem; color: #4b535d; }
+.chat-log .ended { display: block; color: var(--error); font-size: .9rem; margin-top: .35rem; }
+.chat-controls { display: flex; flex-wrap: wrap; gap: .5rem; }

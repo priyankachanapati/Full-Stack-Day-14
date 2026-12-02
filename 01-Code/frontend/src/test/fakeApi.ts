@@ -20,6 +20,7 @@ export function makeTicket(changes: Partial<Ticket> = {}): Ticket {
     description: 'Blinks twice',
     status: 'open',
     priority: 'high',
+    category: 'hardware',
     requester_id: 1,
     requester_name: 'Ada Lovelace',
     due_at: '2026-12-02T10:00:00Z',
@@ -36,6 +37,7 @@ export interface Call {
   path: string
   body: unknown
   authorization: string | null
+  signal: AbortSignal | null
 }
 
 type Handler = (call: Call) => Response | Promise<Response>
@@ -93,6 +95,7 @@ export function installFakeApi(signedIn = true) {
       path,
       body: typeof init?.body === 'string' ? JSON.parse(init.body) : init?.body?.toString(),
       authorization: new Headers(init?.headers).get('Authorization'),
+      signal: init?.signal ?? null,
     }
     calls.push(call)
     const key = `${call.method} ${path}`
@@ -111,4 +114,18 @@ export function deferred() {
     resolve = done
   })
   return { promise, resolve }
+}
+
+/** A streamed NDJSON response the test controls: send events, end, or break the connection. */
+export function ndjsonStream(signal: AbortSignal | null) {
+  const encoder = new TextEncoder()
+  let controller: ReadableStreamDefaultController<Uint8Array> | undefined
+  const body = new ReadableStream<Uint8Array>({ start: (c) => { controller = c } })
+  signal?.addEventListener('abort', () => controller?.error(new DOMException('Aborted', 'AbortError')))
+  return {
+    response: new Response(body, { status: 200, headers: { 'Content-Type': 'application/x-ndjson' } }),
+    send: (event: object) => controller?.enqueue(encoder.encode(`${JSON.stringify(event)}\n`)),
+    end: () => controller?.close(),
+    breakConnection: () => controller?.error(new TypeError('network error')),
+  }
 }
