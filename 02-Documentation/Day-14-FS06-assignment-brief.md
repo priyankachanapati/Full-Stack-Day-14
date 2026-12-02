@@ -36,7 +36,7 @@ Required tools: OpenAI/Anthropic/Azure OpenAI SDK (approved provider), Pydantic,
 - Primary web path: FastAPI + React (A133). The Vercel AI SDK (A132) is documented as concepts only; it is not implemented because the app is
   Vite + React with a FastAPI backend (no Next.js route handlers).
 
-## Implementation decisions (mine, recorded)
+## Implementation decisions (made by Claude Code under the standing autonomous-mode permission; for learner review)
 - Start from Full-Stack-Day-13 commit 73b7155 (branch 001-sla-tracking), copied with a SHA-256 manifest; Day 13 is not changed.
 - The Day 13 ticket model has no category. I add `category` (`access, hardware, software, network, facilities, other`) with an Alembic migration;
   existing tickets become `other`. Project rule "ask before a migration or dependency" is covered by the standing autonomous-mode permission;

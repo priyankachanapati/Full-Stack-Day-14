@@ -2,7 +2,8 @@
 
 - `tickets.jsonl`: 20 invented tickets. Names, email domains (`example.com`, `example.net`) and phone numbers
   (UK drama ranges 020 7946 0xxx and 07700 900xxx) are reserved or fictional; there is no customer data.
-- Labels: I set `expected_category` and `expected_priority` for every ticket before the first model run, using the
+- Labels: `expected_category` and `expected_priority` were set for every ticket before the first model run (drafted with
+  Claude Code; learner review pending), using the
   category and priority definitions in `src/ticket_api/ai/prompts/triage-v1.md`. The labels were committed before any
   result existed and are not changed to improve a score. T08 (lost laptop) and T19 (phishing email) are deliberately
   borderline cases.
