@@ -2,17 +2,25 @@ import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from datetime import datetime
+from functools import lru_cache
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.utils import get_openapi
+from fastapi.responses import StreamingResponse
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import Select, false, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ticket_api import errors, models, schemas, security, sla
+from ticket_api.ai import chat as ai_chat
+from ticket_api.ai import logs as ai_logs
+from ticket_api.ai import records
+from ticket_api.ai.provider import Provider, ProviderError, build_provider
+from ticket_api.ai.settings import AiSettings
+from ticket_api.ai.triage import TriageService
 from ticket_api.database import get_session
 from ticket_api.security import CurrentUser
 from ticket_service.models import Status
@@ -28,16 +36,33 @@ def get_now() -> datetime:
 Now = Annotated[datetime, Depends(get_now)]
 
 
+@lru_cache
+def get_provider() -> Provider | None:
+    """The configured model provider, or None (no key): then only manual triage is offered."""
+    return build_provider()
+
+
+AiProvider = Annotated[Provider | None, Depends(get_provider)]
+
+
+def get_triage_service(provider: AiProvider) -> TriageService:
+    return TriageService(provider, max_retries=AiSettings.from_env().max_retries)
+
+
+Triager = Annotated[TriageService, Depends(get_triage_service)]
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     security.jwt_secret()  # refuse to start without a proper signing secret
+    ai_logs.configure()
     yield
 
 
 docs = os.getenv("ENABLE_DOCS") == "1"
 app = FastAPI(
     title="Ticket API",
-    version="2.1.0",
+    version="2.2.0",
     lifespan=lifespan,
     docs_url="/docs" if docs else None,
     redoc_url=None,
@@ -51,6 +76,7 @@ if origins:
         CORSMiddleware,
         allow_origins=origins,
         allow_methods=["GET", "POST", "PATCH"],
+        expose_headers=["Retry-After"],
         allow_headers=["Authorization", "Content-Type"],
     )
 
@@ -236,6 +262,89 @@ def create_comment(
     db.add(comment)
     db.commit()
     return comment
+
+
+@app.post(
+    "/tickets/{ticket_id}/triage",
+    dependencies=[Depends(security.require_agent)],
+    responses=errors.responses(*TICKET_ERRORS),
+)
+def triage_ticket(
+    ticket: AccessibleTicket, db: Db, user: CurrentUser, now: Now, triager: Triager
+) -> schemas.Triage:
+    """Suggests category, priority and a reply. Changes nothing on the ticket."""
+    result = triager.suggest(ticket.title, ticket.description)
+    records.record_suggestion(db, result, ticket.id, user.id, now)
+    return records.to_schema(result)
+
+
+@app.post(
+    "/tickets/{ticket_id}/triage/decision",
+    dependencies=[Depends(security.require_agent)],
+    responses=errors.responses(*TICKET_ERRORS, 409),
+)
+def save_triage_decision(
+    ticket: AccessibleTicket,
+    data: schemas.TriageDecisionCreate,
+    db: Db,
+    user: CurrentUser,
+    now: Now,
+) -> schemas.TriageDecisionResult:
+    """Applies the agent's final category, priority and reply, and logs the decision."""
+    log, decision, comment = records.apply_decision(db, ticket, data, user, now)
+    return schemas.TriageDecisionResult(
+        request_id=log.request_id,
+        decision=decision,
+        ticket=to_ticket(ticket, now),
+        comment_id=comment.id if comment else None,
+    )
+
+
+@app.get(
+    "/triage-log",
+    dependencies=[Depends(security.require_agent)],
+    responses=errors.responses(401, 403, 422),
+)
+def triage_log(
+    db: Db, limit: Annotated[int, Query(ge=1, le=200)] = 50
+) -> list[schemas.TriageLogEntry]:
+    query = select(models.TriageLog).order_by(models.TriageLog.created_at.desc()).limit(limit)
+    return db.scalars(query).all()
+
+
+@app.post(
+    "/chat",
+    dependencies=[Depends(security.get_current_user)],
+    response_class=StreamingResponse,
+    responses={
+        200: {
+            "description": "Newline-delimited JSON events",
+            "content": {"application/x-ndjson": {}},
+        },
+        **errors.responses(401, 422, 429, 503),
+    },
+)
+async def chat(
+    data: schemas.ChatRequest, request: Request, provider: AiProvider
+) -> StreamingResponse:
+    """Streams the assistant's answer as delta events, then a done or error event."""
+    if provider is None:
+        raise errors.ServiceUnavailable("The AI assistant is not configured on this server.")
+    history = [m.model_dump() for m in data.messages]
+    try:
+        first, events = await ai_chat.open_stream(provider, history)
+    except ProviderError as exc:
+        if exc.kind == "rate_limited":
+            wait = int(exc.retry_after or 10)
+            message = "The AI assistant is busy. Try again shortly."
+            raise errors.TooManyRequests(message, wait) from exc
+        raise errors.ServiceUnavailable(
+            "The AI assistant is not available right now. Try again later.", 30
+        ) from exc
+    return StreamingResponse(
+        ai_chat.relay(first, events, provider, request.is_disconnected),
+        media_type="application/x-ndjson",
+    )
 
 
 def custom_openapi() -> dict:

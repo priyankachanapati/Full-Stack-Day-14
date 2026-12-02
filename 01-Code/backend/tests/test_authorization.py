@@ -6,7 +6,7 @@ from test_tickets import assert_problem
 
 from ticket_api import security
 from ticket_api.main import app
-from ticket_api.models import Comment, Ticket, User
+from ticket_api.models import Comment, Ticket, TriageLog, User
 
 # endpoint: (method, path, body, success status)
 TICKET_ENDPOINTS = {
@@ -16,6 +16,17 @@ TICKET_ENDPOINTS = {
     "read comments": ("GET", "/tickets/{id}/comments", None, 200),
     "add comment": ("POST", "/tickets/{id}/comments", {"body": "Hello"}, 201),
 }
+# Only agents triage. Employees, including the ticket owner, are refused.
+AGENT_TICKET_ENDPOINTS = {
+    "AI triage": ("POST", "/tickets/{id}/triage", None, 200),
+    "triage decision": (
+        "POST",
+        "/tickets/{id}/triage/decision",
+        {"category": "hardware", "priority": "high", "reply": "We are on it."},
+        200,
+    ),
+}
+CHAT = {"messages": [{"role": "user", "content": "How do I reset my password?"}]}
 OTHER_ENDPOINTS = {
     "list tickets": ("GET", "/tickets", None, {"owner": 200, "other": 200, "agent": 200}),
     "create ticket": (
@@ -27,6 +38,8 @@ OTHER_ENDPOINTS = {
     "own profile": ("GET", "/users/me", None, {"owner": 200, "other": 200, "agent": 200}),
     "dashboard": ("GET", "/dashboard", None, {"owner": 200, "other": 200, "agent": 200}),
     "list users": ("GET", "/users", None, {"owner": 403, "other": 403, "agent": 200}),
+    "triage log": ("GET", "/triage-log", None, {"owner": 403, "other": 403, "agent": 200}),
+    "chat": ("POST", "/chat", CHAT, {"owner": 200, "other": 200, "agent": 200}),
 }
 PUBLIC = {("/health", "get"), ("/users", "post"), ("/token", "post")}
 
@@ -63,6 +76,26 @@ def test_ticket_endpoints(anonymous, db, people, ticket, name, caller, expected)
     assert db.query(Comment).count() == 0
 
 
+@pytest.mark.parametrize("name", AGENT_TICKET_ENDPOINTS)
+@pytest.mark.parametrize(
+    ("caller", "expected"),
+    [("agent", "success"), ("owner", 403), ("other", 403), ("anonymous", 401)],
+)
+def test_agent_ticket_endpoints(anonymous, db, people, ticket, provider, name, caller, expected):
+    endpoint = AGENT_TICKET_ENDPOINTS[name]
+    response = call(anonymous, people, caller, endpoint, ticket.id)
+    if expected == "success":
+        assert response.status_code == endpoint[3], response.text
+        return
+    assert_problem(response, expected)
+    assert "Laptop" not in response.text
+    assert provider.calls == []  # refused before any text could reach the provider
+    db.refresh(ticket)
+    assert (ticket.priority, ticket.category) == ("medium", "other")
+    assert db.query(Comment).count() == 0
+    assert db.query(TriageLog).count() == 0
+
+
 @pytest.mark.parametrize("name", OTHER_ENDPOINTS)
 @pytest.mark.parametrize("caller", ["owner", "other", "agent", "anonymous"])
 def test_other_endpoints(anonymous, people, name, caller):
@@ -74,7 +107,11 @@ def test_other_endpoints(anonymous, people, name, caller):
 def test_matrix_covers_every_endpoint():
     tested = {
         (path.replace("{id}", "{ticket_id}"), method.lower())
-        for method, path, *_ in [*TICKET_ENDPOINTS.values(), *OTHER_ENDPOINTS.values()]
+        for method, path, *_ in [
+            *TICKET_ENDPOINTS.values(),
+            *AGENT_TICKET_ENDPOINTS.values(),
+            *OTHER_ENDPOINTS.values(),
+        ]
     }
     actual = {(path, method) for path, item in app.openapi()["paths"].items() for method in item}
     assert tested | PUBLIC == actual
