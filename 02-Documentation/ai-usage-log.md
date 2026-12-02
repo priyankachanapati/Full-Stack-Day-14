@@ -9,7 +9,7 @@ Cursor and OpenCode were not used on Day 14 (the FS06 activities and lab do not 
 | Start | Learner | Asked Claude Code to implement Day 14 from the Day 13 project, autonomously, with honest evidence. |
 | Credentials | Learner (decision) | Provided only a Groq key (free tier) and decided that Groq replaces Anthropic/OpenAI for every live call; Anthropic/OpenAI stay as documented comparisons. |
 | Inspection and plan | Claude Code | Read the curriculum rows A127–A135, the Day 13 code and rules; found that tickets had no category and proposed adding one. |
-| Backend | Claude Code | Wrote the AI package (provider, masking, triage, chat, logging), migration, routes, schemas, prompts and 112 new backend tests; extended the authorization matrix and OpenAPI contract. |
+| Backend | Claude Code | Wrote the AI package (provider, masking, triage, chat, logging), migration, routes, schemas, prompts and 115 new backend tests (289 in total); extended the authorization matrix and OpenAPI contract. |
 | Activities | Claude Code | Wrote the activity scripts and 24 offline tests. |
 | Frontend | Claude Code | Wrote the triage panel, assistant page, hooks, services and 24 new frontend tests. |
 | End-to-end | Claude Code | Wrote 5 Playwright tests, a local stub provider and the multi-API Playwright setup. |
