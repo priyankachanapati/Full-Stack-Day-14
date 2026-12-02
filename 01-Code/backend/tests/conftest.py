@@ -3,6 +3,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from ai_fakes import FakeProvider
 from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
@@ -10,7 +11,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from ticket_api import security
 from ticket_api.database import get_session, make_engine
-from ticket_api.main import app
+from ticket_api.main import app, get_provider
 from ticket_api.models import User
 
 ROOT = Path(__file__).parents[1]
@@ -20,6 +21,13 @@ ROOT = Path(__file__).parents[1]
 def settings(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("JWT_SECRET", secrets.token_urlsafe(48))
     monkeypatch.delenv("ACCESS_TOKEN_MINUTES", raising=False)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)  # tests never reach a real provider
+    monkeypatch.setenv("AI_MAX_RETRIES", "2")
+
+
+@pytest.fixture
+def provider() -> FakeProvider:
+    return FakeProvider()
 
 
 @pytest.fixture
@@ -37,7 +45,7 @@ def db(tmp_path: Path) -> Iterator[Session]:
 
 
 @pytest.fixture
-def anonymous(db: Session) -> Iterator[TestClient]:
+def anonymous(db: Session, provider: FakeProvider) -> Iterator[TestClient]:
     factory = sessionmaker(bind=db.get_bind())
 
     def override() -> Iterator[Session]:
@@ -45,6 +53,7 @@ def anonymous(db: Session) -> Iterator[TestClient]:
             yield session
 
     app.dependency_overrides[get_session] = override
+    app.dependency_overrides[get_provider] = lambda: provider
     with TestClient(app, raise_server_exceptions=False) as test_client:
         yield test_client
     app.dependency_overrides.clear()

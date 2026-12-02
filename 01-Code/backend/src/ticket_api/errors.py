@@ -39,6 +39,18 @@ class Conflict(ApiError):
         super().__init__(409, "conflict", "Conflict", detail)
 
 
+class ServiceUnavailable(ApiError):
+    def __init__(self, detail: str, retry_after: int | None = None) -> None:
+        super().__init__(503, "ai-unavailable", "AI unavailable", detail)
+        self.headers = {"Retry-After": str(retry_after)} if retry_after else None
+
+
+class TooManyRequests(ApiError):
+    def __init__(self, detail: str, retry_after: int) -> None:
+        super().__init__(429, "ai-rate-limited", "Too many requests", detail)
+        self.headers = {"Retry-After": str(retry_after)}
+
+
 def problem(
     status: int, kind: str, title: str, detail: str, errors=(), headers=None
 ) -> JSONResponse:
@@ -58,6 +70,8 @@ def responses(*codes: int) -> dict:
         404: "Not found",
         409: "Not allowed in the current state",
         422: "Validation error",
+        429: "Too many requests",
+        503: "AI provider unavailable",
     }
     return {code: {"description": names[code], "content": content} for code in codes}
 

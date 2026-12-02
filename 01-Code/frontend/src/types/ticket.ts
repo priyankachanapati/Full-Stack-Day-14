@@ -1,5 +1,6 @@
 export type TicketStatus = 'open' | 'in_progress' | 'resolved' | 'closed'
 export type TicketPriority = 'low' | 'medium' | 'high'
+export type TicketCategory = 'access' | 'hardware' | 'software' | 'network' | 'facilities' | 'other'
 
 export interface Ticket {
   id: number
@@ -7,6 +8,7 @@ export interface Ticket {
   description: string
   status: TicketStatus
   priority: TicketPriority
+  category: TicketCategory
   requester_id: number
   requester_name: string
   due_at: string
@@ -65,6 +67,7 @@ export interface TicketCreateInput {
   title: string
   description: string
   priority?: TicketPriority
+  category?: TicketCategory
 }
 
 export interface CommentCreateInput {
@@ -97,3 +100,52 @@ export interface PaginationState {
   limit: number
   offset: number
 }
+
+export interface TriageSuggestion {
+  category: TicketCategory
+  priority: TicketPriority
+  reply: string
+  reason: string
+  confidence: number
+}
+
+export interface Triage {
+  request_id: string
+  status: 'ok' | 'unavailable'
+  suggestion: TriageSuggestion | null
+  message: string
+  provider: string
+  model: string
+  prompt_version: string
+  attempts: number
+  latency_ms: number
+  usage: { input_tokens: number; output_tokens: number }
+  pii_masked: { emails: number; phones: number }
+}
+
+export type TriageDecision = 'accepted' | 'edited' | 'rejected' | 'manual'
+
+export interface TriageDecisionInput {
+  request_id?: string
+  rejected: boolean
+  category: TicketCategory
+  priority: TicketPriority
+  reply: string
+}
+
+export interface TriageDecisionResult {
+  request_id: string
+  decision: TriageDecision
+  ticket: Ticket
+  comment_id: number | null
+}
+
+export interface ChatMessage {
+  role: 'user' | 'assistant'
+  content: string
+}
+
+export type ChatEvent =
+  | { type: 'delta'; text: string }
+  | { type: 'done'; request_id: string; usage: { input_tokens: number; output_tokens: number } }
+  | { type: 'error'; message: string }

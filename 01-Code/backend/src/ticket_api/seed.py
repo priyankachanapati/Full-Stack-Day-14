@@ -15,14 +15,35 @@ USERS = [
     ("Chen Example", "chen", "agent"),
 ]
 TICKETS = [
-    ("Laptop does not start", "The power light blinks twice.", "open", "high", 1),
-    ("VPN disconnects often", "Drops every ten minutes on Wi-Fi.", "in_progress", "high", 2),
-    ("Request a second monitor", "For the desk near the window.", "open", "low", 3),
-    ("Email signature is wrong", "Shows the old job title.", "resolved", "low", 1),
-    ("Cannot open shared drive", "Access denied since this morning.", "open", "medium", 2),
-    ("Printer jams on floor 2", "Every third page.", "closed", "medium", 3),
-    ("Reset calendar sync", "Phone calendar stopped updating.", "in_progress", "medium", 1),
-    ("Keyboard keys stick", "Space and Enter stick.", "open", "low", 2),
+    ("Laptop does not start", "The power light blinks twice.", "open", "high", 1, "hardware"),
+    (
+        "VPN disconnects often",
+        "Drops every ten minutes on Wi-Fi.",
+        "in_progress",
+        "high",
+        2,
+        "network",
+    ),
+    ("Request a second monitor", "For the desk near the window.", "open", "low", 3, "hardware"),
+    ("Email signature is wrong", "Shows the old job title.", "resolved", "low", 1, "software"),
+    (
+        "Cannot open shared drive",
+        "Access denied since this morning.",
+        "open",
+        "medium",
+        2,
+        "access",
+    ),
+    ("Printer jams on floor 2", "Every third page.", "closed", "medium", 3, "hardware"),
+    (
+        "Reset calendar sync",
+        "Phone calendar stopped updating.",
+        "in_progress",
+        "medium",
+        1,
+        "software",
+    ),
+    ("Keyboard keys stick", "Space and Enter stick.", "open", "low", 2, "hardware"),
 ]
 
 
@@ -36,8 +57,15 @@ def seed(db: Session, password: str) -> bool:
     db.add_all(users)
     db.flush()
     tickets = [
-        Ticket(title=t, description=d, status=s, priority=p, requester_id=users[r - 1].id)
-        for t, d, s, p, r in TICKETS
+        Ticket(
+            title=t,
+            description=d,
+            status=s,
+            priority=p,
+            category=c,
+            requester_id=users[r - 1].id,
+        )
+        for t, d, s, p, r, c in TICKETS
     ]
     db.add_all(tickets)
     db.flush()

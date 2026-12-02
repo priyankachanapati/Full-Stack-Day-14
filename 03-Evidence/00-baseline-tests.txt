@@ -1,0 +1,7 @@
+# Baseline before any Day 14 change (commit 39d1799), 2026-12-02T08:01:19Z
+$ uv run pytest -q
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+174 passed, 1 warning in 11.86s
+$ npx vitest run
+ Test Files  8 passed (8)
+      Tests  53 passed (53)

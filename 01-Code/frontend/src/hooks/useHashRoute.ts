@@ -3,10 +3,12 @@ import { useSyncExternalStore } from 'react'
 export type Route =
   | { name: 'list' }
   | { name: 'detail'; id: number }
+  | { name: 'assistant' }
   | { name: 'notFound' }
 
 const listRoute: Route = { name: 'list' }
 const notFoundRoute: Route = { name: 'notFound' }
+const assistantRoute: Route = { name: 'assistant' }
 const serverRoute: Route = listRoute
 
 let cachedHash: string | undefined
@@ -20,6 +22,7 @@ function currentHash(): string {
 function parseRoute(hash: string): Route {
   const path = hash.startsWith('#') ? hash.slice(1) : hash
   if (path === '' || path === '/') return listRoute
+  if (path === '/assistant') return assistantRoute
 
   const match = /^\/tickets\/(\d+)$/.exec(path)
   if (match === null) return notFoundRoute

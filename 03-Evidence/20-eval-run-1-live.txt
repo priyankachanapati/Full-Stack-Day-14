@@ -1,0 +1,46 @@
+$ AI_LOG_FILE=../../03-Evidence/20-eval-run-1-ai-log.jsonl uv run --env-file ../../../.env python eval/run_eval.py --run run-1 --pause 12   # started 2026-12-02T08:45:30Z
+T01 ok  expected=access     predicted=access     valid=True tokens=828 latency=837ms
+T02 ok  expected=access     predicted=access     valid=True tokens=842 latency=850ms
+T03 ok  expected=access     predicted=access     valid=True tokens=855 latency=807ms
+T04 ok  expected=access     predicted=access     valid=True tokens=831 latency=715ms
+T05 ok  expected=hardware   predicted=hardware   valid=True tokens=833 latency=553ms
+T06 ok  expected=hardware   predicted=hardware   valid=True tokens=848 latency=587ms
+T07 ok  expected=hardware   predicted=hardware   valid=True tokens=819 latency=699ms
+T08 MISS expected=hardware   predicted=access     valid=True tokens=828 latency=814ms
+T09 ok  expected=software   predicted=software   valid=True tokens=831 latency=525ms
+T10 ok  expected=software   predicted=software   valid=True tokens=856 latency=534ms
+T11 ok  expected=software   predicted=software   valid=True tokens=789 latency=738ms
+T12 ok  expected=software   predicted=software   valid=True tokens=853 latency=960ms
+T13 ok  expected=network    predicted=network    valid=True tokens=848 latency=1049ms
+T14 ok  expected=network    predicted=network    valid=True tokens=849 latency=831ms
+T15 ok  expected=network    predicted=network    valid=True tokens=824 latency=895ms
+T16 ok  expected=facilities predicted=facilities valid=True tokens=819 latency=705ms
+T17 ok  expected=facilities predicted=facilities valid=True tokens=819 latency=837ms
+T18 ok  expected=facilities predicted=facilities valid=True tokens=834 latency=833ms
+T19 MISS expected=other      predicted=access     valid=True tokens=887 latency=686ms
+T20 ok  expected=other      predicted=other      valid=True tokens=836 latency=685ms
+{
+  "tickets": 20,
+  "model": "openai/gpt-oss-20b",
+  "prompt_version": "triage-v1",
+  "correct": 18,
+  "incorrect": 2,
+  "category_accuracy": 0.9,
+  "valid_outputs": 20,
+  "structured_output_reliability": 1.0,
+  "first_attempt_valid": 20,
+  "model_outputs_checked": 20,
+  "invalid_model_outputs": 0,
+  "failed_requests": [],
+  "fallback_cases": [],
+  "priority_matches": 16,
+  "input_tokens": 14048,
+  "output_tokens": 2681,
+  "total_tokens": 16729,
+  "latency_ms_mean": 757,
+  "latency_ms_median": 772,
+  "latency_ms_max": 1049,
+  "emails_masked": 2,
+  "phones_masked": 2
+}
+[exit 0]

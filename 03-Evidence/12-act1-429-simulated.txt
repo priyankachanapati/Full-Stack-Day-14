@@ -1,0 +1,10 @@
+SIMULATED: requests go to a local mock that answers HTTP 429, not to Groq.
+
+Provider: Groq  SDK: groq 1.7.0  model: openai/gpt-oss-20b  timeout: 20 s
+System: You are a concise assistant for an internal IT help desk. Answer in at most three sentences and do not use lists.
+User:   Why should every support ticket have a priority, and who should decide it?
+
+[429] rate limited, waiting 1 s before retry 1/2
+[429] rate limited, waiting 1 s before retry 2/2
+Still rate limited after retries. Try again later.
+[exit 2]

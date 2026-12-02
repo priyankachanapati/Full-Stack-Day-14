@@ -141,3 +141,54 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   // The OpenAPI contract defines the JSON shape for each endpoint.
   return payload as T
 }
+
+function interrupted(): ApiError {
+  return new ApiError({
+    status: 0,
+    title: 'Stream interrupted',
+    detail: 'The answer was interrupted. Check your connection and try again.',
+  })
+}
+
+/** POSTs JSON and yields each line of a newline-delimited JSON response as soon as it arrives. */
+export async function* streamEvents(path: string, body: unknown, signal?: AbortSignal): AsyncGenerator<unknown> {
+  if (!import.meta.env.VITE_API_BASE_URL) {
+    throw new ApiError({ status: 0, title: 'Configuration error', detail: 'VITE_API_BASE_URL is not set.' })
+  }
+  let response: Response
+  try {
+    response = await fetch(buildUrl(path), buildInit({ method: 'POST', body, signal }))
+  } catch (error: unknown) {
+    if (isAbortError(error)) throw error
+    throw networkError()
+  }
+  if (!response.ok || response.body === null) {
+    const { hasJson, payload } = await readJson(response)
+    if (response.status === 401 && getToken() !== null) setToken(null)
+    throw problemError(response, hasJson, payload)
+  }
+
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+  try {
+    for (;;) {
+      const { value, done } = await reader.read()
+      buffer += decoder.decode(value, { stream: !done })
+      let end = buffer.indexOf('\n')
+      while (end >= 0) {
+        const line = buffer.slice(0, end).trim()
+        buffer = buffer.slice(end + 1)
+        if (line) yield JSON.parse(line) as unknown
+        end = buffer.indexOf('\n')
+      }
+      if (done) break
+    }
+    if (buffer.trim()) yield JSON.parse(buffer) as unknown
+  } catch (error: unknown) {
+    if (isAbortError(error)) throw error
+    throw interrupted()
+  } finally {
+    reader.cancel().catch(() => undefined)
+  }
+}

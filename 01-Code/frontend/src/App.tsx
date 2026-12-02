@@ -3,6 +3,7 @@ import type { MouseEvent } from 'react'
 import { AccountBar } from './components/AccountBar'
 import { useHashRoute } from './hooks/useHashRoute'
 import { useSession } from './hooks/useSession'
+import { AssistantPage } from './pages/AssistantPage'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { TicketDetailPage } from './pages/TicketDetailPage'
@@ -38,6 +39,7 @@ export default function App() {
       <header className="site-header">
         <nav aria-label="Main navigation" className="site-nav">
           <a href="#/">Tickets</a>
+          {signedIn && <a href="#/assistant">Assistant</a>}
         </nav>
         {signedIn && <AccountBar loadUser={loadUser} onSignOut={signOut} />}
       </header>
@@ -47,6 +49,7 @@ export default function App() {
         {signedIn && route.name === 'detail' && (
           <TicketDetailPage key={route.id} ticketId={route.id} headingRef={headingRef} />
         )}
+        {signedIn && route.name === 'assistant' && <AssistantPage headingRef={headingRef} />}
         {signedIn && route.name === 'notFound' && <NotFoundPage headingRef={headingRef} />}
       </main>
     </>

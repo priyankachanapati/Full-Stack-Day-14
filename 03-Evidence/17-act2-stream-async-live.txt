@@ -1,0 +1,13 @@
+Asynchronous streaming of two questions at once, model openai/gpt-oss-20b
+
+[A]An[A] SLA[A],[A] or[A] Service[A] Level[B]Mask[B]ing[B] phone[B] numbers[B] protects[B] personal[B] data[B] and[B] reduces[B] the[A] Agreement[A],[A] is[A] a[A] formal[A] contract[A] between[A] IT[A] support[A] and[A] its[A] customers[A] that[B] risk[B] of[B] exposing[B] sensitive[B] identifiers[B] that[B] could[B] be[B] used[B] for[A] specifies[A] the[A] measurable[A] performance[A] standards[A]—[A]such[B] identity[B] theft[B] or[B] targeted[B] fraud[B].[B] It[B] also[B] keeps[B] the[B] input[A] as[A] response[A] times[A],[A] resolution[A] times[A],[A] availability[A] percentages[A],[A] and[A] escalation[A] procedures[A]—[B] compliant[B] with[B] privacy[B] regulations[B] and[B] helps[B] maintain[A]under[A] which[A] support[A] services[A] will[A] be[B] the[B] AI[B] model[B]’s[B] integrity[B] by[A] delivered[A].[A] It[A] serves[A] to[A] set[A] clear[A] expectations[A],[B] preventing[B] inadvert[B]ent[B] memor[B]ization[B] of[B] personal[B] information[B].[A] provide[A] accountability[A],[A] and[A] align[A] both[A] parties[A] on[A] the[A] quality[A],[A] reliability[A],[A] and[A] scope[A] of[A] the[A] IT[A] services[A] offered[A].
+
+[stream] {"stream": "A", "pieces": 76, "time_to_first_token_ms": 650, "total_ms": 728, "completion_tokens": 94}
+[timeline A] 76 pieces, first at 650 ms, last at 724 ms, largest gap 7 ms; first ten at [650, 650, 651, 651, 652, 652, 658, 659, 659, 659] ms
+
+[stream] {"stream": "B", "pieces": 53, "time_to_first_token_ms": 642, "total_ms": 696, "completion_tokens": 69}
+[timeline B] 53 pieces, first at 642 ms, last at 695 ms, largest gap 8 ms; first ten at [642, 642, 642, 643, 643, 647, 647, 648, 648, 648] ms
+
+[event loop] {"heartbeat_ticks": 8, "wall_ms": 729}
+Saved the arrival time of every piece to stream-async-20261202T084458Z.json
+[exit 0]

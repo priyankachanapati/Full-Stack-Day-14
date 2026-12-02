@@ -1,0 +1,10 @@
+Asynchronous streaming of two questions at once, model openai/gpt-oss-20b
+
+[A]An[A] SLA[A] ([A]Service[A] [A]Level[A] Agreement[A])[A] is[A] a[A] formal[A] contract[A] between[A] an[A] IT[A] support[A] provider[A] and[A] a[A] client[A] that[A] specifies[A] the[A] performance[A] metrics[A]—[A]such[A] as[A] response[A] times[A],[A] resolution[A] times[A],[A] and[A] uptime[A]—[A]expected[A] for[A] the[A] services[A] delivered[A].[A] It[B]Mask[B]ing[B] phone[B] numbers[B] protects[B] personal[B] data[B],[A] also[A] details[A] responsibilities[A],[A] escalation[A] procedures[A],[A] and[A] penalties[A] for[A] non[A]‑[B] preventing[B] the[B] model[B] from[B] learning[B] and[B] potentially[B] exposing[B] sensitive[B] identifiers[B].[B] This[A]com[A]pliance[A],[A] ensuring[A] both[A] parties[A] have[A] clear[A],[A] measurable[A] expectations[A].[B] practice[B] also[B] helps[B] comply[B] with[B] privacy[B] regulations[B] such[B] as[B] GDPR[B] and[B] reduces[B] the[B] risk[B] of[B] accidental[B] data[B] leakage[B].
+
+[stream] {"stream": "A", "pieces": 68, "time_to_first_token_ms": 702, "total_ms": 776, "completion_tokens": 207}
+
+[stream] {"stream": "B", "pieces": 39, "time_to_first_token_ms": 735, "total_ms": 780, "completion_tokens": 163}
+
+[event loop] {"heartbeat_ticks": 8, "wall_ms": 791}
+[exit 0]

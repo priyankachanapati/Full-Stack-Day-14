@@ -1,0 +1,21 @@
+Groq structured outputs, model openai/gpt-oss-20b, schema:
+{"name": "email_extraction", "strict": true, "schema": {"additionalProperties": false, "properties": {"name": {"title": "Name", "type": "string"}, "company": {"title": "Company", "type": "string"}, "intent": {"enum": ["purchase_inquiry", "support_request", "partnership_proposal", "job_application", "meeting_request"], "title": "Intent", "type": "string"}}, "required": ["name", "company", "intent"], "title": "EmailExtraction", "type": "object"}}
+
+E1 attempt 1: valid
+E1 -> {'name': 'Nora Vance', 'company': 'Brightwell Logistics', 'intent': 'purchase_inquiry'}  tokens=299+217 1132 ms
+
+E2 attempt 1: valid
+E2 -> {'name': 'Daniel Okafor', 'company': 'Okafor & Reid Accountants', 'intent': 'support_request'}  tokens=301+189 722 ms
+
+E3 attempt 1: valid
+E3 -> {'name': 'Mei Tanaka', 'company': 'Kumo Analytics', 'intent': 'partnership_proposal'}  tokens=297+89 613 ms
+
+E4 attempt 1: valid
+E4 -> {'name': 'Jonas Berg', 'company': 'Nordhavn Retail', 'intent': 'job_application'}  tokens=289+220 718 ms
+
+E5 attempt 1: valid
+E5 -> {'name': 'Ana Costa', 'company': 'Lumen Health Clinics', 'intent': 'meeting_request'}  tokens=290+117 600 ms
+
+Validated extractions: 5/5
+Saved inputs and outputs to output/structured-20261202T084337Z.json
+[exit 0]
