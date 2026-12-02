@@ -14,8 +14,9 @@ const jwt = randomBytes(36).toString('hex')
 // Day 14: the AI tests use their own APIs and databases, so the SLA test's counts are not affected.
 // 8022 talks to the local stub provider (or to real Groq with E2E_REAL_AI=1); 8021's provider is unreachable.
 const realAi = process.env.E2E_REAL_AI === '1'
-if (realAi && existsSync('../.env')) process.loadEnvFile('../.env')
-if (realAi && !process.env.GROQ_API_KEY) throw new Error('E2E_REAL_AI=1 needs GROQ_API_KEY in 01-Code/.env')
+const envFile = process.env.E2E_ENV_FILE ?? '../.env' // where GROQ_API_KEY is kept; never committed
+if (realAi && existsSync(envFile)) process.loadEnvFile(envFile)
+if (realAi && !process.env.GROQ_API_KEY) throw new Error(`E2E_REAL_AI=1 needs GROQ_API_KEY in ${envFile}`)
 
 function aiApi(port: number, uiPort: number, ai: Record<string, string>) {
   return {

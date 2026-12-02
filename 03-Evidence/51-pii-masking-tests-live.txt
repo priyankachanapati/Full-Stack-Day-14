@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+collecting ... collected 19 items
+
+tests/test_ai_pii.py::test_email_addresses_are_masked[asha@example.com] PASSED [  5%]
+tests/test_ai_pii.py::test_email_addresses_are_masked[first.last+it@sub.example.co.uk] PASSED [ 10%]
+tests/test_ai_pii.py::test_email_addresses_are_masked[A_B-9@Example.ORG] PASSED [ 15%]
+tests/test_ai_pii.py::test_phone_numbers_are_masked[+44 20 7946 0958] PASSED [ 21%]
+tests/test_ai_pii.py::test_phone_numbers_are_masked[020 7946 0958] PASSED [ 26%]
+tests/test_ai_pii.py::test_phone_numbers_are_masked[(555) 010-4477] PASSED [ 31%]
+tests/test_ai_pii.py::test_phone_numbers_are_masked[555-010-4477] PASSED [ 36%]
+tests/test_ai_pii.py::test_phone_numbers_are_masked[+1.555.010.4477] PASSED [ 42%]
+tests/test_ai_pii.py::test_phone_numbers_are_masked[0049 30 1234567] PASSED [ 47%]
+tests/test_ai_pii.py::test_phone_numbers_are_masked[07700900123] PASSED  [ 52%]
+tests/test_ai_pii.py::test_dates_codes_and_short_numbers_are_kept[Since 2026-12-02 the printer jams.] PASSED [ 57%]
+tests/test_ai_pii.py::test_dates_codes_and_short_numbers_are_kept[Room 204, floor 3, ticket 4512.] PASSED [ 63%]
+tests/test_ai_pii.py::test_dates_codes_and_short_numbers_are_kept[Error 0x80070005 in Outlook 2021.] PASSED [ 68%]
+tests/test_ai_pii.py::test_dates_codes_and_short_numbers_are_kept[Windows 11 build 22631 update] PASSED [ 73%]
+tests/test_ai_pii.py::test_dates_codes_and_short_numbers_are_kept[Dates 02/12/2026 and 12.02.2026] PASSED [ 78%]
+tests/test_ai_pii.py::test_several_values_are_all_masked_and_counted PASSED [ 84%]
+tests/test_ai_routes.py::test_only_masked_text_reaches_the_provider PASSED [ 89%]
+tests/test_ai_routes.py::test_chat_masks_pii_and_sends_the_system_prompt PASSED [ 94%]
+tests/test_ai_triage.py::test_email_and_phone_are_masked_before_the_provider_sees_them PASSED [100%]
+
+============================== 19 passed in 0.24s ==============================
+[exit 0]

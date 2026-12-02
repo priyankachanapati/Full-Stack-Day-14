@@ -17,7 +17,7 @@ from ticket_api.ai.provider import Provider, ProviderError, StreamEvent, Usage
 
 logger = logging.getLogger("ticket_api.ai")
 
-PROMPT_VERSION = "chat-v1"
+PROMPT_VERSION = "chat-v2"  # v2: plain text only; v1 answers showed raw Markdown
 PROMPT = (Path(__file__).parent / "prompts" / f"{PROMPT_VERSION}.md").read_text()
 MAX_TOKENS = 1024
 

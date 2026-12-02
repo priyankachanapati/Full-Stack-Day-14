@@ -1,0 +1,23 @@
+$ E2E_REAL_AI=1 E2E_ENV_FILE=../../../.env E2E_SHOTS=../../03-Evidence npm run e2e   # rerun with chat-v2
+
+> ticket-frontend@0.0.0 e2e
+> playwright test --workers=1
+
+
+Running 8 tests using 1 worker
+
+[WebServer] 2026-12-02 14:22:13,327 INFO ticket_api.ai ai_triage {"request_id": "611456f2dc1d48d1bbead440148267ba", "provider": "groq", "model": "openai/gpt-oss-20b", "prompt_version": "triage-v1", "status": "ok", "error_kind": null, "attempts": 1, "invalid_outputs": 0, "input_tokens": 696, "output_tokens": 118, "latency_ms": 1049, "emails_masked": 1, "phones_masked": 1}
+  ✓  1 e2e/ai-triage.spec.ts:41:1 › employee creates a ticket; the agent asks the AI, edits the suggestion and the decision is applied (2.4s)
+[WebServer] 2026-12-02 14:22:14,845 INFO ticket_api.ai ai_triage {"request_id": "abf4aa6c8f764217bdcf3ab1edf4a3b2", "provider": "groq", "model": "openai/gpt-oss-20b", "prompt_version": "triage-v1", "status": "ok", "error_kind": null, "attempts": 1, "invalid_outputs": 0, "input_tokens": 683, "output_tokens": 108, "latency_ms": 631, "emails_masked": 0, "phones_masked": 0}
+[WebServer] 2026-12-02 14:22:15,774 INFO ticket_api.ai ai_triage {"request_id": "9b348c026112446f9c82f1575bf836e2", "provider": "groq", "model": "openai/gpt-oss-20b", "prompt_version": "triage-v1", "status": "ok", "error_kind": null, "attempts": 1, "invalid_outputs": 0, "input_tokens": 683, "output_tokens": 96, "latency_ms": 625, "emails_masked": 0, "phones_masked": 0}
+  ✓  2 e2e/ai-triage.spec.ts:112:1 › accepting without changes and rejecting are recorded as such (2.2s)
+[WebServer] 2026-12-02 14:22:16,529 INFO ticket_api.ai ai_triage {"request_id": "70b2edd7b31a4e53913eec7474556065", "provider": "groq", "model": "openai/gpt-oss-20b", "prompt_version": "triage-v1", "status": "unavailable", "error_kind": "unavailable", "attempts": 1, "invalid_outputs": 0, "input_tokens": 0, "output_tokens": 0, "latency_ms": 21, "emails_masked": 0, "phones_masked": 0}
+  ✓  3 e2e/ai-triage.spec.ts:132:1 › when the provider is down the agent gets a clear message and manual triage still works (744ms)
+[WebServer] 2026-12-02 14:22:18,000 INFO ticket_api.ai ai_chat {"request_id": "5462ab9020c94f138e366af0abd46ee5", "provider": "groq", "model": "openai/gpt-oss-20b", "outcome": "completed", "output_characters": 1016, "input_tokens": 248, "output_tokens": 235, "latency_ms": 245}
+  ✓  4 e2e/ai-triage.spec.ts:156:1 › the assistant streams its answer into the page (1.7s)
+  ✓  5 e2e/ai-triage.spec.ts:175:1 › the assistant shows a clear error when the provider is down (386ms)
+  ✓  6 e2e/sla.spec.ts:30:1 › employee: dashboard, overdue label, new ticket with due date, resolving ends overdue (807ms)
+  ✓  7 e2e/sla.spec.ts:72:1 › agent: the dashboard matches the tickets of all users (332ms)
+  ✓  8 e2e/sla.spec.ts:87:3 › another time zone › the due date is shown in the local time of the browser (266ms)
+
+  8 passed (14.1s)

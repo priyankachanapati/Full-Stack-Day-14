@@ -127,7 +127,8 @@ def markdown(rows: list[dict], summary: dict, run: str) -> str:
         f"of {s['model_outputs_checked']} |",
         f"| Failed requests | {', '.join(s['failed_requests']) or 'none'} |",
         f"| Fallback (manual triage) cases | {', '.join(s['fallback_cases']) or 'none'} |",
-        f"| Priority matching the expected label (not a target) | {s['priority_matches']}/{s['tickets']} |",
+        "| Priority matching the expected label (not a target) "
+        f"| {s['priority_matches']}/{s['tickets']} |",
         f"| Tokens: input / output / total | {s['input_tokens']} / {s['output_tokens']} "
         f"/ {s['total_tokens']} |",
         f"| Latency (valid requests): mean / median / max | {s['latency_ms_mean']} / "
