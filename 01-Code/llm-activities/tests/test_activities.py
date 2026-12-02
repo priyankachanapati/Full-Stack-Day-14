@@ -316,3 +316,11 @@ def test_with_rate_limit_retries_uses_backoff_without_retry_after():
 
     assert common.with_rate_limit_retries(call, sleep=waits.append, say=lambda s: None) == "done"
     assert waits == [1, 2]
+
+
+def test_timeline_summary_and_sync_stream_records_arrivals():
+    assert a2_stream_sync.timeline_text([]) == "no text arrived"
+    text = a2_stream_sync.timeline_text([600, 610, 650])
+    assert text.startswith("3 pieces, first at 600 ms, last at 650 ms, largest gap 40 ms")
+    stats = a2_stream_sync.stream(groq_client(stream_response), out=io.StringIO())
+    assert len(stats["arrivals_ms"]) == 3 and stats["arrivals_ms"] == sorted(stats["arrivals_ms"])
