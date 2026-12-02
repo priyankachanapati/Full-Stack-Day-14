@@ -50,3 +50,8 @@ Sign in as `chen@example.com` (agent) to see the Triage panel on a ticket; the A
 
 The end-to-end run starts its own APIs: 8020 (Day 13 SLA tests), 8022 (AI through a local stub provider on 8030),
 8021 (provider unreachable, for the fallback). Unit and API tests never call a real provider.
+
+## Results and document
+Evaluation (real Groq, 20 synthetic tickets): category accuracy 18/20 = 90%, structured-output reliability 20/20 = 100%,
+16,729 tokens, mean latency 757 ms (`01-Code/backend/eval/results/run-1/`). Pull request #1 merged.
+Document: https://docs.google.com/document/d/1KeXs870ExKbCneGR6Q26u3NDLVP5oPqWI_ICMZPyS8U/edit (private).
