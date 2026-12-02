@@ -1,6 +1,6 @@
 # Spec 002 – AI triage and streaming assistant (Day 14, FS06)
 
-Status: implemented on branch `002-ai-triage`; review pending.
+Status: implemented and verified with real Groq on 2026-12-02 (evaluation run-1: 18/20 category accuracy, 20/20 valid outputs); merged by learner decision; learner review of labels pending.
 Process note (constitution I): this spec was written during implementation, after the backend code, not before it.
 Day 14 is not a Spec Kit day; the curriculum (A132–A134) and `02-Documentation/Day-14-FS06-assignment-brief.md` were the source.
 
@@ -20,7 +20,7 @@ Day 14 is not a Spec Kit day; the curriculum (A132–A134) and `02-Documentation
 | FR-11 | A client disconnect stops the stream and closes the upstream request | `test_client_disconnect_stops_the_stream_and_closes_the_provider` |
 | FR-12 | React: Assistant page with streaming display, loading, error, retry, stop, clear; no duplicate sends | `Assistant.test.tsx` |
 | FR-13 | React: triage panel on the ticket page for agents with accept/edit/reject and manual fallback | `Triage.test.tsx`, Playwright |
-| NFR-01 | Prompt files are versioned in `backend/src/ticket_api/ai/prompts/`; the version is logged with every request | prompt files, log |
+| NFR-01 | Prompt files are versioned in `backend/src/ticket_api/ai/prompts/`; the version is logged with every request | prompt files, log; `chat-v2` replaced `chat-v1` (raw Markdown in the UI) without editing v1 |
 | NFR-02 | Evaluation on 20 synthetic tickets: >= 95% valid structured outputs, >= 80% category accuracy, tokens and latency per request | `backend/eval/` |
 
 ## Out of scope

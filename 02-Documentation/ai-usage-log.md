@@ -16,6 +16,8 @@ Cursor and OpenCode were not used on Day 14 (the FS06 activities and lab do not 
 | Evaluation data | Claude Code (draft) | Wrote the 20 synthetic tickets and their expected labels; committed before the first run. **Learner review of the labels is pending.** |
 | Live runs | Claude Code | Ran the activities, the 20-ticket evaluation and the real-provider end-to-end run with the learner's key (key never printed). |
 | Corrections found while running | Claude Code | (1) Python buffering put error lines before headers in two logs: recaptured unbuffered. (2) The first sync stream used all 600 tokens for reasoning and printed nothing: set `reasoning_effort="low"` and a larger limit; the failed run is kept as evidence 16b. (3) Groq streams too fast for screen frames: per-piece arrival times are recorded instead. |
+| Evaluation | Claude Code | Ran run-1 once, paced for the 8,000 tokens/minute free-tier limit: 18/20 correct, 20/20 valid. Prompt and labels were not changed after seeing the results. |
+| Prompt v2 | Claude Code | The real chat answer showed raw Markdown; added `chat-v2.md` (plain text) instead of editing `chat-v1.md`, and kept the v1 screenshot as evidence 34b. |
 | Merge | Learner (decision) | Asked for the pull request to be merged. |
 
 Not done by AI and still open for the learner: watching the videos, reviewing the labels and this document,
