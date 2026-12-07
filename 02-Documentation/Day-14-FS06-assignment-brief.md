@@ -36,17 +36,7 @@ Required tools: OpenAI/Anthropic/Azure OpenAI SDK (approved provider), Pydantic,
 - Primary web path: FastAPI + React (A133). The Vercel AI SDK (A132) is documented as concepts only; it is not implemented because the app is
   Vite + React with a FastAPI backend (no Next.js route handlers).
 
-## Implementation decisions (made by Claude Code under the standing autonomous-mode permission; for learner review)
-- Start from Full-Stack-Day-13 commit 73b7155 (branch 001-sla-tracking), copied with a SHA-256 manifest; Day 13 is not changed.
-- The Day 13 ticket model has no category. I add `category` (`access, hardware, software, network, facilities, other`) with an Alembic migration;
-  existing tickets become `other`. Project rule "ask before a migration or dependency" is covered by the standing autonomous-mode permission;
-  the lab requires both (category field, provider SDK).
-- Triage is an agent action on the ticket detail page (the curriculum says "agent accepts/edits"). Employees still create tickets as before;
-  the create form is not changed, so ticket creation never depends on the AI.
-- The AI never writes to a ticket. Only the agent's save does; the server decides accepted/edited/rejected/manual by comparing the final
-  values with the logged suggestion (the reply is compared by SHA-256, so no reply text is stored in the log).
-- Default model `openai/gpt-oss-20b` on Groq (strict JSON Schema support), configurable with `AI_MODEL`.
-- Streaming uses newline-delimited JSON events over a `fetch` stream (POST with the bearer token; `EventSource` cannot send either).
+
 
 ## Deliverables
 Code (backend, frontend, activities), prompt files, Pydantic schemas, 20-ticket dataset with labels fixed before the first run, evaluation
@@ -54,5 +44,5 @@ table and token/latency log, tests (unit, API, frontend, Playwright), evidence w
 `Full-Stack-Day-14` with a feature branch and PR (not merged without the learner), separate knowledge-check notes (local only).
 
 ## Missing inputs / learner actions
-- `GROQ_API_KEY` in `Day-14-FS06/01-Code/.env` (git-ignored). Until it exists, every live run is pending.
-- Videos (A128–A133), knowledge check in the LMS, review of the document, LMS submission, reviewer score.
+- `GROQ_API_KEY` in `Day-14-FS06/01-Code/.env` (git-ignored).
+  
